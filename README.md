@@ -1,4 +1,4 @@
 # NoNMAP
-Making my own port scanner like NMAP
+A basic port scanner like NMAP written in python. 
 
 # 

@@ -10,10 +10,19 @@ if len(sys.argv) != 2:
 # Read the command line arguments for port and IP
 scanIP = sys.argv[1]
 
+with open("commonPorts.json", 'r') as file:
+    data = json.load(file)
+
+# Create an array of ports to scan
+ports = []
+
+for i in data["ports"]:
+    ports.append(i["port"])
+
 print("Scanning common ports on %s" %(scanIP))
 
 # Loop through first 1000 ports
-for port in range(1, 1001):
+for port in ports:
     try:
         s = socket.socket()        
         s.settimeout(0.1)
